@@ -95,7 +95,8 @@ try {
     }
 
     Step '3/4  Pocket TTS and PyTorch (the big download)'
-    & $uv pip install --python $python pocket-tts
+    # tokenizers 1.0 (2026-12-15) dropped get_vocab_size, which pocket-tts 4.0.1 calls.
+    & $uv pip install --python $python pocket-tts 'tokenizers<1'
     Check 'Installing pocket-tts'
     & $python -I -c "import pocket_tts, torch; print('pocket-tts is ready (PyTorch ' + torch.__version__ + ')')"
     Check 'Loading pocket-tts'

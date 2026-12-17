@@ -201,7 +201,7 @@ With a Python 3.10 to 3.14 you already have:
 ```powershell
 $venv = "$env:APPDATA\com.rajieluo.desktopassistant\pocket\venv"
 python -m venv $venv
-& "$venv\Scripts\python.exe" -m pip install pocket-tts huggingface_hub
+& "$venv\Scripts\python.exe" -m pip install pocket-tts "tokenizers<1" huggingface_hub
 & "$venv\Scripts\hf.exe" auth login   # for cloning; accept the model's terms first
 ```
 
@@ -290,7 +290,7 @@ Then continue with [section 2](#2-get-a-model-and-pick-it). Put model folders an
   ```bash
   venv=~/.local/share/com.rajieluo.desktopassistant/pocket/venv
   python3 -m venv "$venv"
-  "$venv/bin/python" -m pip install pocket-tts huggingface_hub
+  "$venv/bin/python" -m pip install pocket-tts "tokenizers<1" huggingface_hub
   "$venv/bin/hf" auth login   # for cloning; accept the model's terms first
   ```
 - **Claude Code mode**: install Claude Code with the [native installer](https://docs.claude.com/en/docs/claude-code/setup) (it goes to `~/.local/bin/claude`, which the app finds even when it's not on the desktop's `PATH`). The app also looks on `PATH`, in `~/.claude/local`, `~/.npm-global/bin` and `/usr/local/bin`. An npm install through nvm usually isn't visible to apps started from the menu; the native installer avoids that. **New Claude Code window** opens one in your terminal app.
